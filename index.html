@@ -494,17 +494,8 @@ header {
     <div class="nav-item active" onclick="showPanel('hub',this)">
       <span class="nav-icon">⬡</span> Hub
     </div>
-    <div class="nav-item" onclick="showPanel('downloads',this)">
-      <span class="nav-icon">↓</span> Downloads
-    </div>
     <div class="nav-item" onclick="showPanel('quickstart',this)">
       <span class="nav-icon">⚡</span> Quickstart
-    </div>
-    <div class="nav-item" onclick="showPanel('install',this)">
-      <span class="nav-icon">⊞</span> Install App
-    </div>
-    <div class="nav-item" onclick="showPanel('license',this)">
-      <span class="nav-icon">◈</span> License
     </div>
     <div class="nav-item" onclick="showPanel('support',this)">
       <span class="nav-icon">◎</span> Support
@@ -589,53 +580,23 @@ header {
         </div>
       </div>
 
-      <!-- Bottom grid -->
-      <div class="card-grid card-grid-2">
-        <!-- Setup Checklist -->
-        <div class="card">
-          <div class="card-title">◈ Setup Checklist</div>
-          <ul class="checklist" id="checklist">
-            <li data-id="0" onclick="toggleCheck(this)"><span class="check-box"></span> Download Zouk-Skills-Agents-v1.zip</li>
-            <li data-id="1" onclick="toggleCheck(this)"><span class="check-box"></span> Extract zip → get Zouk-Skills-Agents/ folder</li>
-            <li data-id="2" onclick="toggleCheck(this)"><span class="check-box"></span> Windows: double-click INSTALL - Windows.bat</li>
-            <li data-id="3" onclick="toggleCheck(this)"><span class="check-box"></span> Mac: double-click INSTALL - Mac.command in Finder</li>
-            <li data-id="4" onclick="toggleCheck(this)"><span class="check-box"></span> Open Claude Code — agents now active</li>
-            <li data-id="5" onclick="toggleCheck(this)"><span class="check-box"></span> Choose a loadout from LOADOUTS.md</li>
-            <li data-id="6" onclick="toggleCheck(this)"><span class="check-box"></span> Run first workflow</li>
-          </ul>
-        </div>
-
-        <!-- Quick Access -->
-        <div class="card">
-          <div class="card-title">⚡ Quick Access</div>
-          <div class="link-list">
-            <div class="link-item" onclick="showPanel('downloads', document.querySelector('[onclick*=downloads]'))">
-              <span class="link-icon">↓</span>
-              <div><div class="link-label">Download Center</div><div class="link-sub">Get the product zip</div></div>
-              <span class="link-arrow">›</span>
-            </div>
-            <div class="link-item" onclick="showPanel('quickstart', document.querySelector('[onclick*=quickstart]'))">
-              <span class="link-icon">⚡</span>
-              <div><div class="link-label">Quickstart Guide</div><div class="link-sub">Install in 5 minutes</div></div>
-              <span class="link-arrow">›</span>
-            </div>
-            <div class="link-item" onclick="showPanel('install', document.querySelector('[onclick*=install]'))">
-              <span class="link-icon">⊞</span>
-              <div><div class="link-label">Install as Desktop App</div><div class="link-sub">Windows &amp; Mac PWA install</div></div>
-              <span class="link-arrow">›</span>
-            </div>
-            <div class="link-item" onclick="showPanel('license', document.querySelector('[onclick*=license]'))">
-              <span class="link-icon">◈</span>
-              <div><div class="link-label">Commercial License</div><div class="link-sub">Usage rights &amp; terms</div></div>
-              <span class="link-arrow">›</span>
-            </div>
-          </div>
-        </div>
+      <!-- Setup Checklist -->
+      <div class="card">
+        <div class="card-title">◈ Setup Checklist</div>
+        <ul class="checklist" id="checklist">
+          <li data-id="0" onclick="toggleCheck(this)"><span class="check-box"></span> Download Zouk-Skills-Agents-v1.zip</li>
+          <li data-id="1" onclick="toggleCheck(this)"><span class="check-box"></span> Extract zip → get Zouk-Skills-Agents/ folder</li>
+          <li data-id="2" onclick="toggleCheck(this)"><span class="check-box"></span> Windows: double-click INSTALL - Windows.bat</li>
+          <li data-id="3" onclick="toggleCheck(this)"><span class="check-box"></span> Mac: double-click INSTALL - Mac.command in Finder</li>
+          <li data-id="4" onclick="toggleCheck(this)"><span class="check-box"></span> Open Claude Code — agents now active</li>
+          <li data-id="5" onclick="toggleCheck(this)"><span class="check-box"></span> Choose a loadout from LOADOUTS.md</li>
+          <li data-id="6" onclick="toggleCheck(this)"><span class="check-box"></span> Run first workflow</li>
+        </ul>
       </div>
     </section>
 
-    <!-- ─── DOWNLOADS ──────────────────────────────── -->
-    <section id="downloads" class="panel">
+    <!-- ─── DOWNLOADS (removed) ──────────────────── -->
+    <section id="downloads" class="panel" style="display:none!important">
       <h1 class="panel-title">Download Center</h1>
       <p class="panel-sub">Download the full Zouk Skills &amp; Agents product package.</p>
 
@@ -830,8 +791,8 @@ cp -r Zouk-Skills-Agents/skills/* ~/.claude/skills/</pre><button class="copy-btn
       </div>
     </section>
 
-    <!-- ─── INSTALL APP ─────────────────────────────── -->
-    <section id="install" class="panel">
+    <!-- ─── INSTALL APP (removed) ──────────────────── -->
+    <section id="install" class="panel" style="display:none!important">
       <h1 class="panel-title">Install as Desktop App</h1>
       <p class="panel-sub">Install Zouk Command Center as a standalone desktop app — no browser chrome, native window.</p>
 
@@ -893,8 +854,8 @@ cp -r Zouk-Skills-Agents/skills/* ~/.claude/skills/</pre><button class="copy-btn
       </div>
     </section>
 
-    <!-- ─── LICENSE ─────────────────────────────────── -->
-    <section id="license" class="panel">
+    <!-- ─── LICENSE (removed) ───────────────────────── -->
+    <section id="license" class="panel" style="display:none!important">
       <h1 class="panel-title">Commercial License</h1>
       <p class="panel-sub">Zouk Skills &amp; Agents is a commercial product. Review your usage rights below.</p>
 
@@ -995,8 +956,7 @@ cp -r Zouk-Skills-Agents/skills/* ~/.claude/skills/</pre><button class="copy-btn
 <script>
 // ── Panel routing ────────────────────────────────────────────────────────────
 const BREADCRUMBS = {
-  hub:'Hub', downloads:'Downloads', quickstart:'Quickstart',
-  install:'Install App', license:'License', support:'Support'
+  hub:'Hub', quickstart:'Quickstart', support:'Support'
 };
 
 function showPanel(id, navEl) {
