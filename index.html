@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Zouk Command Center</title>
+<meta name="description" content="60 agents. 232 skills. Your complete AI workflow operating system."/>
+<meta name="theme-color" content="#0b0b0f"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Zouk"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<link rel="icon" href="/icons/favicon.ico" sizes="any"/>
+<link rel="icon" href="/icons/icon-192.png" type="image/png"/>
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════
+   ZOUK COMMAND CENTER — Design System
+   ═══════════════════════════════════════════════════════ */
+:root {
+  --bg:          #09090d;
+  --surface:     #0f0f14;
+  --surface-2:   #141419;
+  --raised:      #1a1a22;
+  --border:      #1f1f2b;
+  --border-2:    #292936;
+  --border-hi:   #373748;
+
+  --red:         #c41230;
+  --red-bright:  #e0153a;
+  --red-dim:     #1c0509;
+  --red-glow:    rgba(196,18,48,0.32);
+  --red-veil:    rgba(196,18,48,0.07);
+  --red-veil-2:  rgba(224,21,58,0.12);
+
+  --chrome:      #7a8fa4;
+  --chrome-hi:   #b8ccd8;
+  --chrome-glow: rgba(184,204,216,0.12);
+
+  --text:        #e2e8f0;
+  --text-dim:    #6a7d92;
+  --text-mute:   #303d4e;
+  --text-faint:  #1a2330;
+
+  --green:       #10b981;
+  --green-veil:  rgba(16,185,129,0.08);
+
+  --font:  "Space Grotesk", system-ui, sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, monospace;
+
+  --sidebar-w: 240px;
+  --header-h:  56px;
+  --r:         8px;
+  --r-lg:      14px;
+  --r-xl:      20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-feature-settings: "ss01","ss02","cv11";
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+::selection { background: #2a0812; color: var(--red-bright); }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-hi); }
+
+/* ── Sidebar ──────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 50;
+}
+
+.sidebar-logo {
+  height: var(--header-h);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.logo-mark {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: linear-gradient(145deg, #1a0306 0%, #0c0102 100%);
+  border: 1px solid rgba(196,18,48,0.45);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 16px -4px var(--red-glow);
+}
+.logo-mark span {
+  font-family: var(--mono); font-size: 15px; font-weight: 600;
+  color: var(--red-bright); letter-spacing: -0.05em;
+}
+.logo-text {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--chrome-hi); text-transform: uppercase;
+  line-height: 1.1;
+}
+.logo-sub {
+  font-family: var(--mono); font-size: 9px;
+  color: var(--text-mute); letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.sidebar-nav {
+  flex: 1; padding: 12px 10px; overflow-y: auto;
+}
+.nav-section-label {
+  font-family: var(--mono); font-size: 9px; text-transform: uppercase;
+  letter-spacing: 0.18em; color: var(--text-mute);
+  padding: 16px 10px 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: var(--r);
+  cursor: pointer; font-size: 13px; font-weight: 500;
+  color: var(--text-dim); transition: all 0.12s ease;
+  border-left: 2px solid transparent; margin-left: -1px;
+  user-select: none;
+}
+.nav-item:hover { color: var(--text); background: var(--surface-2); }
+.nav-item.active {
+  color: var(--red-bright); background: var(--red-veil);
+  border-left-color: var(--red);
+}
+.nav-icon { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+
+.sidebar-footer {
+  padding: 12px; border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sidebar-meta {
+  font-family: var(--mono); font-size: 10px; color: var(--text-mute);
+  margin-bottom: 10px; padding: 0 4px;
+}
+.btn-install-sidebar {
+  width: 100%; padding: 8px; border-radius: var(--r);
+  background: var(--red-veil); border: 1px solid rgba(196,18,48,0.3);
+  color: var(--red-bright); font-size: 12px; font-weight: 500;
+  font-family: var(--font); cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-install-sidebar:hover {
+  background: var(--red-veil-2); border-color: rgba(196,18,48,0.55);
+}
+.btn-install-sidebar[hidden] { display: none; }
+
+/* ── Main layout ──────────────────────────────────────── */
+.main {
+  flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+header {
+  height: var(--header-h); flex-shrink: 0;
+  background: rgba(9,9,13,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; gap: 16px;
+  position: sticky; top: 0; z-index: 40;
+}
+.header-left {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11px; color: var(--text-mute);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.header-breadcrumb { color: var(--chrome); font-weight: 500; }
+.header-right {
+  display: flex; align-items: center; gap: 10px;
+}
+.badge {
+  padding: 3px 10px; border-radius: 100px; font-family: var(--mono);
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+  border: 1px solid var(--border-2); color: var(--text-dim);
+  background: var(--surface);
+}
+.badge-version { color: var(--chrome); border-color: rgba(122,143,164,0.3); }
+.badge-live {
+  color: var(--green); border-color: rgba(16,185,129,0.3);
+  background: var(--green-veil);
+  display: flex; align-items: center; gap: 6px;
+}
+.live-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--green);
+  box-shadow: 0 0 8px var(--green); animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 4px var(--green); }
+  50%      { box-shadow: 0 0 12px var(--green); }
+}
+.btn-header-install {
+  height: 32px; padding: 0 14px; border-radius: var(--r);
+  background: var(--red-dim); border: 1px solid rgba(196,18,48,0.4);
+  color: var(--red-bright); font-size: 12px; font-weight: 500;
+  font-family: var(--font); cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; gap: 6px;
+}
+.btn-header-install:hover {
+  background: var(--red-veil-2);
+  box-shadow: 0 0 20px -4px var(--red-glow);
+}
+.btn-header-install[hidden] { display: none; }
+
+/* ── Content ──────────────────────────────────────────── */
+.content {
+  flex: 1; overflow-y: auto; padding: 28px 28px 48px;
+}
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn 0.18s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ── Typography helpers ───────────────────────────────── */
+.panel-title {
+  font-size: 22px; font-weight: 400; letter-spacing: -0.03em;
+  color: var(--text); margin: 0 0 4px;
+}
+.panel-sub { font-size: 13px; color: var(--text-dim); margin: 0 0 24px; }
+.section-label {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.18em; color: var(--text-mute); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--border-2), transparent);
+}
+
+/* ── Stat cards ───────────────────────────────────────── */
+.stat-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden; margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--surface); padding: 20px 20px 18px;
+  border-right: 1px solid var(--border); position: relative;
+}
+.stat-card:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--mono); font-size: 36px; font-weight: 600;
+  line-height: 1; margin-bottom: 6px;
+  background: linear-gradient(160deg, #e2e8f0 0%, #7a8fa4 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-num.red {
+  background: linear-gradient(160deg, #e8143a 0%, #8b0a1e 100%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.stat-label { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+.stat-tag {
+  position: absolute; top: 12px; right: 12px;
+  font-family: var(--mono); font-size: 9px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text-faint);
+}
+
+/* ── Cards ────────────────────────────────────────────── */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 20px;
+  transition: border-color 0.15s;
+}
+.card:hover { border-color: var(--border-hi); }
+.card-grid { display: grid; gap: 14px; }
+.card-grid-2 { grid-template-columns: 1fr 1fr; }
+.card-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-title {
+  font-size: 13px; font-weight: 600; color: var(--text); margin: 0 0 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-body { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+/* ── Download CTA ─────────────────────────────────────── */
+.download-hero {
+  background: linear-gradient(160deg, #130305 0%, #0c0102 60%, #0e0b14 100%);
+  border: 1px solid rgba(196,18,48,0.35);
+  border-radius: var(--r-xl); padding: 28px 28px 24px;
+  position: relative; overflow: hidden; margin-bottom: 20px;
+}
+.download-hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 100% at 90% 50%, rgba(196,18,48,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.download-hero-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; position: relative;
+}
+.download-hero-text h2 {
+  font-size: 20px; font-weight: 500; letter-spacing: -0.025em;
+  margin: 0 0 6px; color: var(--text);
+}
+.download-hero-text p { font-size: 13px; color: var(--text-dim); margin: 0; }
+.download-meta {
+  display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap;
+}
+.download-meta-item {
+  font-family: var(--mono); font-size: 11px; color: var(--text-mute);
+  display: flex; align-items: center; gap: 6px;
+}
+.download-meta-item strong { color: var(--chrome); }
+.btn-download {
+  flex-shrink: 0; height: 48px; padding: 0 28px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #1e0508 0%, #100204 100%);
+  border: 1px solid rgba(196,18,48,0.55);
+  color: var(--red-bright); font-size: 14px; font-weight: 600;
+  font-family: var(--font); cursor: pointer;
+  box-shadow: 0 0 32px -6px var(--red-glow), inset 0 1px 0 rgba(196,18,48,0.12);
+  display: flex; align-items: center; gap: 10px;
+  transition: all 0.15s; white-space: nowrap; text-decoration: none;
+}
+.btn-download:hover {
+  border-color: rgba(196,18,48,0.75);
+  box-shadow: 0 0 44px -4px var(--red-glow), inset 0 1px 0 rgba(196,18,48,0.2);
+  transform: translateY(-1px);
+}
+.btn-download:active { transform: translateY(0); }
+
+/* ── Checklist ────────────────────────────────────────── */
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px; color: var(--text-dim); cursor: pointer;
+  transition: color 0.1s; user-select: none;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li:hover { color: var(--text); }
+.check-box {
+  width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+  border: 1px solid var(--border-hi); background: var(--surface-2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; transition: all 0.12s;
+}
+.checklist li.done .check-box {
+  background: var(--green-veil); border-color: rgba(16,185,129,0.5);
+  color: var(--green);
+}
+.checklist li.done { color: var(--text-mute); text-decoration: line-through; }
+
+/* ── Code blocks ──────────────────────────────────────── */
+.code-block {
+  background: var(--surface-2); border: 1px solid var(--border-2);
+  border-radius: var(--r); padding: 14px 16px; position: relative;
+  margin: 10px 0;
+}
+.code-block pre {
+  font-family: var(--mono); font-size: 12px; color: var(--chrome-hi);
+  margin: 0; white-space: pre-wrap; word-break: break-all;
+}
+.code-block .copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  background: var(--raised); border: 1px solid var(--border-2);
+  border-radius: 5px; padding: 3px 9px;
+  font-size: 10px; font-family: var(--mono); color: var(--text-dim);
+  cursor: pointer; transition: all 0.1s;
+}
+.code-block .copy-btn:hover { color: var(--text); border-color: var(--border-hi); }
+.code-label {
+  font-family: var(--mono); font-size: 9px; text-transform: uppercase;
+  letter-spacing: 0.14em; color: var(--text-mute); margin-bottom: 6px;
+}
+
+/* ── Steps ────────────────────────────────────────────── */
+.steps { display: flex; flex-direction: column; gap: 0; }
+.step {
+  display: flex; gap: 16px; padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  background: var(--red-dim); border: 1px solid rgba(196,18,48,0.3);
+  color: var(--red-bright); font-family: var(--mono); font-size: 12px;
+  font-weight: 600; display: flex; align-items: center; justify-content: center;
+}
+.step-content h4 { font-size: 14px; font-weight: 600; margin: 0 0 4px; color: var(--text); }
+.step-content p { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; line-height: 1.6; }
+
+/* ── Platform tabs ────────────────────────────────────── */
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 0; }
+.tab-btn {
+  padding: 8px 16px; font-size: 13px; font-weight: 500; cursor: pointer;
+  color: var(--text-dim); border-bottom: 2px solid transparent;
+  margin-bottom: -1px; transition: all 0.12s; font-family: var(--font);
+  background: none;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--red-bright); border-bottom-color: var(--red); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; animation: fadeIn 0.15s ease; }
+
+/* ── PWA install card ─────────────────────────────────── */
+.install-platform {
+  display: flex; gap: 12px; margin-bottom: 14px;
+}
+.platform-card {
+  flex: 1; background: var(--surface-2); border: 1px solid var(--border-2);
+  border-radius: var(--r-lg); padding: 16px;
+}
+.platform-card h4 { font-size: 13px; font-weight: 600; margin: 0 0 10px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.platform-card ol { margin: 0; padding-left: 18px; }
+.platform-card ol li { font-size: 12px; color: var(--text-dim); margin-bottom: 6px; line-height: 1.5; }
+.platform-card ol li strong { color: var(--chrome-hi); }
+
+/* ── License ──────────────────────────────────────────── */
+.license-terms {
+  background: var(--surface-2); border: 1px solid var(--border-2);
+  border-radius: var(--r-lg); padding: 20px;
+}
+.license-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.license-row:last-child { border-bottom: none; }
+.license-icon { font-size: 15px; flex-shrink: 0; width: 20px; text-align: center; }
+.license-text { color: var(--text-dim); line-height: 1.5; }
+.license-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+/* ── Support links ────────────────────────────────────── */
+.link-list { display: flex; flex-direction: column; gap: 8px; }
+.link-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; background: var(--surface-2);
+  border: 1px solid var(--border-2); border-radius: var(--r);
+  color: var(--text-dim); font-size: 13px; cursor: pointer;
+  transition: all 0.12s; text-decoration: none;
+}
+.link-item:hover { color: var(--text); border-color: var(--border-hi); background: var(--raised); }
+.link-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+.link-label { font-weight: 500; }
+.link-sub { font-size: 11px; color: var(--text-mute); margin-top: 1px; }
+.link-arrow { margin-left: auto; color: var(--text-mute); font-size: 12px; }
+
+/* ── Alerts / banners ─────────────────────────────────── */
+.alert {
+  padding: 12px 16px; border-radius: var(--r); font-size: 13px;
+  display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px;
+  border: 1px solid;
+}
+.alert-info {
+  background: rgba(122,143,164,0.06); border-color: rgba(122,143,164,0.2);
+  color: var(--chrome-hi);
+}
+.alert-success {
+  background: var(--green-veil); border-color: rgba(16,185,129,0.25);
+  color: var(--green);
+}
+
+/* ── Utilities ────────────────────────────────────────── */
+.mb-4 { margin-bottom: 4px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.mt-16 { margin-top: 16px; }
+.gap-space { height: 20px; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ SIDEBAR ════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark"><span>Z</span></div>
+    <div>
+      <div class="logo-text">Zouk</div>
+      <div class="logo-sub">Command Center</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Navigation</div>
+
+    <div class="nav-item active" onclick="showPanel('hub',this)">
+      <span class="nav-icon">⬡</span> Hub
+    </div>
+    <div class="nav-item" onclick="showPanel('downloads',this)">
+      <span class="nav-icon">↓</span> Downloads
+    </div>
+    <div class="nav-item" onclick="showPanel('quickstart',this)">
+      <span class="nav-icon">⚡</span> Quickstart
+    </div>
+    <div class="nav-item" onclick="showPanel('install',this)">
+      <span class="nav-icon">⊞</span> Install App
+    </div>
+    <div class="nav-item" onclick="showPanel('license',this)">
+      <span class="nav-icon">◈</span> License
+    </div>
+    <div class="nav-item" onclick="showPanel('support',this)">
+      <span class="nav-icon">◎</span> Support
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-meta">v1.0 · 60 Agents · 232 Skills</div>
+    <button class="btn-install-sidebar" id="installBtnSidebar" hidden onclick="triggerInstall()">
+      ⊕ Install App
+    </button>
+  </div>
+</aside>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<div class="main">
+  <header>
+    <div class="header-left">
+      <span>Zouk</span>
+      <span style="color:var(--text-faint)">›</span>
+      <span class="header-breadcrumb" id="headerBreadcrumb">Hub</span>
+    </div>
+    <div class="header-right">
+      <span class="badge badge-live"><span class="live-dot"></span> Live</span>
+      <span class="badge badge-version">v1.0</span>
+      <button class="btn-header-install" id="installBtnHeader" hidden onclick="triggerInstall()">
+        ⊕ Install App
+      </button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ─── HUB ─────────────────────────────────────── -->
+    <section id="hub" class="panel active">
+      <div class="mb-4">
+        <h1 class="panel-title">Zouk Command Center</h1>
+        <p class="panel-sub">Your complete AI workflow operating system — 60 agents, 232 skills, ready to deploy.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-row mb-24">
+        <div class="stat-card">
+          <div class="stat-tag">Agents</div>
+          <div class="stat-num">60</div>
+          <div class="stat-label">Specialist Agents</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-tag">Skills</div>
+          <div class="stat-num">232</div>
+          <div class="stat-label">Skill Modules</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-tag">Loadouts</div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Pre-built Bundles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-tag">Workflows</div>
+          <div class="stat-num red">3</div>
+          <div class="stat-label">Starter Workflows</div>
+        </div>
+      </div>
+
+      <!-- Download CTA -->
+      <div class="section-label">Product Download</div>
+      <div class="download-hero mb-24">
+        <div class="download-hero-inner">
+          <div class="download-hero-text">
+            <h2>Zouk Skills &amp; Agents v1.0</h2>
+            <p>The complete package. Agents, skills, loadouts, workflows, and documentation — all in one zip.</p>
+            <div class="download-meta">
+              <div class="download-meta-item">📦 <strong>1.3 MB</strong> zip</div>
+              <div class="download-meta-item">🗂 <strong>475</strong> files</div>
+              <div class="download-meta-item">🔖 <strong>v1.0</strong></div>
+              <div class="download-meta-item">📅 <strong>2026-06-08</strong></div>
+            </div>
+          </div>
+          <a class="btn-download" href="/public/downloads/Zouk-Skills-Agents-v1.zip" download>
+            ↓ Download Zouk Skills &amp; Agents
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom grid -->
+      <div class="card-grid card-grid-2">
+        <!-- Setup Checklist -->
+        <div class="card">
+          <div class="card-title">◈ Setup Checklist</div>
+          <ul class="checklist" id="checklist">
+            <li data-id="0" onclick="toggleCheck(this)"><span class="check-box"></span> Download Zouk-Skills-Agents-v1.zip</li>
+            <li data-id="1" onclick="toggleCheck(this)"><span class="check-box"></span> Extract zip → get Zouk-Skills-Agents/ folder</li>
+            <li data-id="2" onclick="toggleCheck(this)"><span class="check-box"></span> Windows: double-click INSTALL - Windows.bat</li>
+            <li data-id="3" onclick="toggleCheck(this)"><span class="check-box"></span> Mac: double-click INSTALL - Mac.command in Finder</li>
+            <li data-id="4" onclick="toggleCheck(this)"><span class="check-box"></span> Open Claude Code — agents now active</li>
+            <li data-id="5" onclick="toggleCheck(this)"><span class="check-box"></span> Choose a loadout from LOADOUTS.md</li>
+            <li data-id="6" onclick="toggleCheck(this)"><span class="check-box"></span> Run first workflow</li>
+          </ul>
+        </div>
+
+        <!-- Quick Access -->
+        <div class="card">
+          <div class="card-title">⚡ Quick Access</div>
+          <div class="link-list">
+            <div class="link-item" onclick="showPanel('downloads', document.querySelector('[onclick*=downloads]'))">
+              <span class="link-icon">↓</span>
+              <div><div class="link-label">Download Center</div><div class="link-sub">Get the product zip</div></div>
+              <span class="link-arrow">›</span>
+            </div>
+            <div class="link-item" onclick="showPanel('quickstart', document.querySelector('[onclick*=quickstart]'))">
+              <span class="link-icon">⚡</span>
+              <div><div class="link-label">Quickstart Guide</div><div class="link-sub">Install in 5 minutes</div></div>
+              <span class="link-arrow">›</span>
+            </div>
+            <div class="link-item" onclick="showPanel('install', document.querySelector('[onclick*=install]'))">
+              <span class="link-icon">⊞</span>
+              <div><div class="link-label">Install as Desktop App</div><div class="link-sub">Windows &amp; Mac PWA install</div></div>
+              <span class="link-arrow">›</span>
+            </div>
+            <div class="link-item" onclick="showPanel('license', document.querySelector('[onclick*=license]'))">
+              <span class="link-icon">◈</span>
+              <div><div class="link-label">Commercial License</div><div class="link-sub">Usage rights &amp; terms</div></div>
+              <span class="link-arrow">›</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── DOWNLOADS ──────────────────────────────── -->
+    <section id="downloads" class="panel">
+      <h1 class="panel-title">Download Center</h1>
+      <p class="panel-sub">Download the full Zouk Skills &amp; Agents product package.</p>
+
+      <div class="section-label">Product File</div>
+      <div class="download-hero mb-24">
+        <div class="download-hero-inner">
+          <div class="download-hero-text">
+            <h2>Zouk Skills &amp; Agents v1.0</h2>
+            <p>Complete operating system for AI workflows — agents, skills, loadouts, workflows, and all documentation.</p>
+            <div class="download-meta">
+              <div class="download-meta-item">📦 File: <strong>Zouk-Skills-Agents-v1.zip</strong></div>
+              <div class="download-meta-item">💾 Size: <strong>1.3 MB</strong></div>
+              <div class="download-meta-item">🗂 Files: <strong>475</strong></div>
+              <div class="download-meta-item">📅 Released: <strong>2026-06-08</strong></div>
+            </div>
+          </div>
+          <a class="btn-download" href="/public/downloads/Zouk-Skills-Agents-v1.zip" download>
+            ↓ Download Zouk Skills &amp; Agents
+          </a>
+        </div>
+      </div>
+
+      <div class="section-label">What's Inside</div>
+      <div class="card-grid card-grid-3 mb-24">
+        <div class="card">
+          <div class="card-title">🤖 60 Agents</div>
+          <div class="card-body">Specialist subagents for development, code review, security, operations, research, and business workflows.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🧠 232 Skills</div>
+          <div class="card-body">Deep workflow modules across 8 categories — Development, Security, Research, Business, Planning, and more.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📦 12 Loadouts</div>
+          <div class="card-body">Pre-built bundles for dev sprints, research, security audits, open source releases, and frontend work.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🔄 3 Workflows</div>
+          <div class="card-body">Starter workflow patterns for code review, feature builds (TDD), and deep research.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📄 11 Docs</div>
+          <div class="card-body">Complete documentation — quickstart, catalog, loadouts, product overview, license, and audit report.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🏗 Structure</div>
+          <div class="card-body">Clean directory layout: agents/, skills/, workflows/, loadouts/, tools/, resources/, bonus/, archive/.</div>
+        </div>
+      </div>
+
+      <div class="section-label">Compatibility</div>
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <div class="card-title">✅ Claude Code</div>
+          <div class="card-body">Full agent and skill support. Copy agents/ and skills/ to ~/.claude/ and they activate immediately.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">✅ Open WebUI</div>
+          <div class="card-body">Import agents and skills as Knowledge collections via Workspace → Knowledge upload.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── QUICKSTART ─────────────────────────────── -->
+    <section id="quickstart" class="panel">
+      <h1 class="panel-title">Quickstart Guide</h1>
+      <p class="panel-sub">Get Zouk Skills &amp; Agents running in under 5 minutes.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('claude-code',this)">Claude Code</button>
+        <button class="tab-btn" onclick="switchTab('open-webui',this)">Open WebUI</button>
+        <button class="tab-btn" onclick="switchTab('manual',this)">Manual Install</button>
+      </div>
+
+      <!-- Claude Code -->
+      <div class="tab-pane active" id="tab-claude-code">
+        <div class="alert alert-success" style="margin-bottom:20px">
+          ⚡ No terminal needed — just double-click the installer inside the zip. Done in 10 seconds.
+        </div>
+        <div class="section-label mb-16">Install for Claude Code</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Download &amp; extract</h4>
+              <p>Download the zip, then right-click it → <strong>Extract All</strong>. Open the <code>Zouk-Skills-Agents</code> folder.</p>
+              <a class="btn-download" href="/public/downloads/Zouk-Skills-Agents-v1.zip" download style="height:36px;font-size:12px;padding:0 16px;display:inline-flex;margin-top:6px">↓ Download Now</a>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Double-click the installer</h4>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px">
+                <div style="background:var(--surface-2);border:1px solid var(--border-2);border-radius:8px;padding:14px">
+                  <div style="font-size:22px;margin-bottom:6px">🪟</div>
+                  <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">Windows</div>
+                  <div style="font-family:var(--mono);font-size:11px;color:var(--red-bright);background:var(--red-dim);border:1px solid rgba(196,18,48,0.25);border-radius:5px;padding:6px 8px">INSTALL - Windows.bat</div>
+                  <div style="font-size:12px;color:var(--text-dim);margin-top:6px">Double-click. A black window runs and closes.</div>
+                </div>
+                <div style="background:var(--surface-2);border:1px solid var(--border-2);border-radius:8px;padding:14px">
+                  <div style="font-size:22px;margin-bottom:6px">🍎</div>
+                  <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">Mac</div>
+                  <div style="font-family:var(--mono);font-size:11px;color:var(--red-bright);background:var(--red-dim);border:1px solid rgba(196,18,48,0.25);border-radius:5px;padding:6px 8px">INSTALL - Mac.command</div>
+                  <div style="font-size:12px;color:var(--text-dim);margin-top:6px">Double-click in Finder. Terminal opens briefly.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Open Claude Code</h4>
+              <p>That's it. Your <strong>60 agents</strong> are active immediately — no restart needed. Reference skills in chat with <code>#skill-name</code>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="gap-space"></div>
+        <details style="cursor:pointer">
+          <summary style="font-size:12px;color:var(--text-mute);padding:8px 0;user-select:none">▸ Advanced: manual install commands</summary>
+          <div style="padding-top:12px">
+            <div class="code-label">Windows PowerShell</div>
+            <div class="code-block"><pre>Copy-Item -Recurse "Zouk-Skills-Agents\agents\*" "$HOME\.claude\agents\"
+Copy-Item -Recurse "Zouk-Skills-Agents\skills\*" "$HOME\.claude\skills\"</pre><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <div class="code-label">Mac / Linux Terminal</div>
+            <div class="code-block"><pre>cp -r Zouk-Skills-Agents/agents/* ~/.claude/agents/
+cp -r Zouk-Skills-Agents/skills/* ~/.claude/skills/</pre><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Open WebUI -->
+      <div class="tab-pane" id="tab-open-webui">
+        <div class="section-label mb-16">Install for Open WebUI</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Download and extract</h4>
+              <p>Download the zip and extract it to get the <code>Zouk-Skills-Agents/</code> folder.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Open Open WebUI Workspace</h4>
+              <p>In Open WebUI, navigate to <strong>Workspace → Knowledge → New Collection</strong>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Create Agents collection</h4>
+              <p>Name it <strong>"Zouk Agents"</strong> and upload all files from the <code>agents/</code> folder.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Create Skills collection</h4>
+              <p>Create a second collection named <strong>"Zouk Skills"</strong> and upload the <code>skills/</code> folder content.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <h4>Attach to chat</h4>
+              <p>In any chat, type <code>#</code> to reference your Zouk collections as context.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual -->
+      <div class="tab-pane" id="tab-manual">
+        <div class="section-label mb-16">Manual / Any AI Tool</div>
+        <div class="card mb-16">
+          <div class="card-title">Universal Install</div>
+          <div class="card-body">
+            <p style="margin:0 0 12px">Zouk Skills &amp; Agents works with any AI tool that reads context files from a directory. Place the folders wherever your tool looks for agent and skill definitions.</p>
+            <ul style="margin:0;padding-left:20px;color:var(--text-dim);font-size:13px;line-height:2">
+              <li>Drop <code>agents/</code> where your tool reads agent definitions</li>
+              <li>Drop <code>skills/</code> where your tool reads skill/context files</li>
+              <li>Reference <code>CATALOG.md</code> to find the right skill for any task</li>
+              <li>Use <code>LOADOUTS.md</code> to load only what you need for the session</li>
+            </ul>
+          </div>
+        </div>
+        <div class="alert alert-info">
+          ℹ Read <code>00-START-HERE.md</code> inside the zip — it covers setup for every workflow style.
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── INSTALL APP ─────────────────────────────── -->
+    <section id="install" class="panel">
+      <h1 class="panel-title">Install as Desktop App</h1>
+      <p class="panel-sub">Install Zouk Command Center as a standalone desktop app — no browser chrome, native window.</p>
+
+      <div id="installSuccessBanner" class="alert alert-success" style="display:none">
+        ✓ App is already installed on this device. Launch it from your Start Menu or Dock.
+      </div>
+
+      <div id="installPromptCard" class="card mb-24">
+        <div class="card-title">⊞ Install This App</div>
+        <div class="card-body" style="margin-bottom:14px">
+          Click the button below to install Zouk Command Center as a standalone desktop app. Once installed, it opens in its own window with no browser chrome.
+        </div>
+        <button class="btn-download" id="installBtnMain" onclick="triggerInstall()" style="height:40px;font-size:13px;display:inline-flex" hidden>
+          ⊕ Install Zouk Command Center
+        </button>
+        <div id="installNotAvailable" style="font-size:13px;color:var(--text-mute)">
+          Follow the manual instructions below to install.
+        </div>
+      </div>
+
+      <div class="section-label">Manual Install Instructions</div>
+      <div class="install-platform mb-24">
+        <div class="platform-card">
+          <h4>🪟 Windows</h4>
+          <ol>
+            <li>Open this page in <strong>Microsoft Edge</strong> or <strong>Google Chrome</strong></li>
+            <li>Look for the <strong>install icon</strong> (⊕) in the address bar — far right</li>
+            <li>Click it and select <strong>"Install"</strong></li>
+            <li>Zouk Command Center appears in your <strong>Start Menu</strong></li>
+            <li>Pin it to the Taskbar for fast access</li>
+          </ol>
+        </div>
+        <div class="platform-card">
+          <h4>🍎 macOS</h4>
+          <ol>
+            <li>Open this page in <strong>Google Chrome</strong></li>
+            <li>Click the <strong>three-dot menu</strong> (⋮) → <strong>"Cast, save and share"</strong></li>
+            <li>Select <strong>"Install page as app"</strong> if available</li>
+            <li>App launches in its own window</li>
+            <li><strong>Safari users:</strong> Share menu → "Add to Dock" (macOS Sonoma+)</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section-label">After Installing</div>
+      <div class="card-grid card-grid-3">
+        <div class="card">
+          <div class="card-title">🚀 Standalone Window</div>
+          <div class="card-body">The app opens in a clean standalone window — no tabs, no browser UI, full focus mode.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📌 Pinned Access</div>
+          <div class="card-body">Launch from your Start Menu (Windows) or Launchpad/Dock (Mac) like any native app.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📶 Works Offline</div>
+          <div class="card-body">The app shell is cached — browse the catalog, checklist, and docs without an internet connection.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── LICENSE ─────────────────────────────────── -->
+    <section id="license" class="panel">
+      <h1 class="panel-title">Commercial License</h1>
+      <p class="panel-sub">Zouk Skills &amp; Agents is a commercial product. Review your usage rights below.</p>
+
+      <div class="section-label">License Type</div>
+      <div class="card mb-24" style="border-color:rgba(196,18,48,0.3);background:var(--red-dim)">
+        <div class="card-title" style="color:var(--red-bright);font-size:16px">◈ Commercial License — v1.0</div>
+        <div class="card-body">Single-seat commercial license. Grants one individual or one business the right to use Zouk Skills &amp; Agents in their AI workflows and internal tooling.</div>
+      </div>
+
+      <div class="section-label">What's Permitted</div>
+      <div class="card mb-24">
+        <div class="license-terms">
+          <div class="license-row"><span class="license-icon">✅</span><div class="license-text"><strong>Personal Use</strong>Use the full library for your own AI workflows, projects, and productivity.</div></div>
+          <div class="license-row"><span class="license-icon">✅</span><div class="license-text"><strong>Commercial Use</strong>Use within a business or agency to build internal AI workflows and automations.</div></div>
+          <div class="license-row"><span class="license-icon">✅</span><div class="license-text"><strong>Client Work</strong>Use to deliver AI-powered services to clients. You may build on top of this library.</div></div>
+          <div class="license-row"><span class="license-icon">✅</span><div class="license-text"><strong>Modification</strong>Adapt, extend, and customize agents and skills for your specific needs.</div></div>
+          <div class="license-row"><span class="license-icon">✅</span><div class="license-text"><strong>Internal Tools</strong>Embed in internal dashboards, CLI tools, and team AI systems.</div></div>
+        </div>
+      </div>
+
+      <div class="section-label">What's Restricted</div>
+      <div class="card">
+        <div class="license-terms">
+          <div class="license-row"><span class="license-icon">🚫</span><div class="license-text"><strong>Redistribution</strong>Do not resell, repackage, or redistribute the original library files as-is.</div></div>
+          <div class="license-row"><span class="license-icon">🚫</span><div class="license-text"><strong>Sub-licensing</strong>Do not sublicense or transfer license rights to third parties.</div></div>
+          <div class="license-row"><span class="license-icon">🚫</span><div class="license-text"><strong>Public Repository</strong>Do not publish the original library in public repositories.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SUPPORT ──────────────────────────────────── -->
+    <section id="support" class="panel">
+      <h1 class="panel-title">Support</h1>
+      <p class="panel-sub">Resources, documentation, and help for Zouk Skills &amp; Agents.</p>
+
+      <div class="section-label">Documentation</div>
+      <div class="link-list mb-24">
+        <div class="link-item">
+          <span class="link-icon">📖</span>
+          <div><div class="link-label">00-START-HERE.md</div><div class="link-sub">First-run orientation guide — in your downloaded zip</div></div>
+          <span class="link-arrow">›</span>
+        </div>
+        <div class="link-item">
+          <span class="link-icon">⚡</span>
+          <div><div class="link-label">QUICKSTART.md</div><div class="link-sub">5-minute install guide with CLI commands</div></div>
+          <span class="link-arrow">›</span>
+        </div>
+        <div class="link-item">
+          <span class="link-icon">📦</span>
+          <div><div class="link-label">CATALOG.md</div><div class="link-sub">Full inventory of all 292 assets by category</div></div>
+          <span class="link-arrow">›</span>
+        </div>
+        <div class="link-item">
+          <span class="link-icon">🔧</span>
+          <div><div class="link-label">LOADOUTS.md</div><div class="link-sub">12 pre-built workflow bundles for every use case</div></div>
+          <span class="link-arrow">›</span>
+        </div>
+        <div class="link-item">
+          <span class="link-icon">📋</span>
+          <div><div class="link-label">FINAL-AUDIT.md</div><div class="link-sub">Full packaging audit and product sign-off</div></div>
+          <span class="link-arrow">›</span>
+        </div>
+      </div>
+
+      <div class="section-label">Repository</div>
+      <div class="link-list mb-24">
+        <a class="link-item" href="https://github.com/internetkartel03/skills-Agents-v1" target="_blank">
+          <span class="link-icon">⬡</span>
+          <div><div class="link-label">GitHub Repository</div><div class="link-sub">github.com/internetkartel03/skills-Agents-v1</div></div>
+          <span class="link-arrow">↗</span>
+        </a>
+      </div>
+
+      <div class="section-label">Troubleshooting</div>
+      <div class="card-grid card-grid-2">
+        <div class="card">
+          <div class="card-title">Agents not showing in Claude Code</div>
+          <div class="card-body">Make sure you copied to <code>~/.claude/agents/</code> (not a subfolder). Each agent is a <code>.md</code> file directly in that directory. Restart Claude Code after copying.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Skills not loading</div>
+          <div class="card-body">Skills live in <code>~/.claude/skills/</code> as subdirectories (one folder per skill, each containing a <code>SKILL.md</code>). Verify the folder structure matches this format.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Too many skills at once</div>
+          <div class="card-body">Don't load all 232 skills simultaneously. Use the loadouts in <code>LOADOUTS.md</code> — load the specific 5–8 skills relevant to your current task.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Open WebUI upload failing</div>
+          <div class="card-body">Upload skill files individually or in small batches. Make sure each file is a <code>.md</code> (text/plain). Some Open WebUI versions have a per-file size limit.</div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.content -->
+</div><!-- /.main -->
+
+<script>
+// ── Panel routing ────────────────────────────────────────────────────────────
+const BREADCRUMBS = {
+  hub:'Hub', downloads:'Downloads', quickstart:'Quickstart',
+  install:'Install App', license:'License', support:'Support'
+};
+
+function showPanel(id, navEl) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id)?.classList.add('active');
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('headerBreadcrumb').textContent = BREADCRUMBS[id] || id;
+}
+
+// ── Tab switcher ─────────────────────────────────────────────────────────────
+function switchTab(id, btn) {
+  btn.closest('.panel').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.closest('.panel').querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id)?.classList.add('active');
+}
+
+// ── Checklist persistence ─────────────────────────────────────────────────────
+function toggleCheck(li) {
+  li.classList.toggle('done');
+  li.querySelector('.check-box').textContent = li.classList.contains('done') ? '✓' : '';
+  saveChecklist();
+}
+function saveChecklist() {
+  const state = {};
+  document.querySelectorAll('#checklist li').forEach(li => {
+    state[li.dataset.id] = li.classList.contains('done');
+  });
+  localStorage.setItem('zouk-checklist', JSON.stringify(state));
+}
+function loadChecklist() {
+  try {
+    const state = JSON.parse(localStorage.getItem('zouk-checklist') || '{}');
+    document.querySelectorAll('#checklist li').forEach(li => {
+      if (state[li.dataset.id]) {
+        li.classList.add('done');
+        li.querySelector('.check-box').textContent = '✓';
+      }
+    });
+  } catch(e) {}
+}
+
+// ── Copy code blocks ──────────────────────────────────────────────────────────
+function copyCode(btn) {
+  const code = btn.closest('.code-block').querySelector('pre').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1800);
+  });
+}
+
+// ── PWA install prompt ────────────────────────────────────────────────────────
+let installPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installPrompt = e;
+  document.getElementById('installBtnHeader')?.removeAttribute('hidden');
+  document.getElementById('installBtnSidebar')?.removeAttribute('hidden');
+  document.getElementById('installBtnMain')?.removeAttribute('hidden');
+  document.getElementById('installNotAvailable')?.style.setProperty('display','none');
+});
+
+window.addEventListener('appinstalled', () => {
+  installPrompt = null;
+  document.getElementById('installBtnHeader')?.setAttribute('hidden','');
+  document.getElementById('installBtnSidebar')?.setAttribute('hidden','');
+  document.getElementById('installBtnMain')?.setAttribute('hidden','');
+  document.getElementById('installSuccessBanner')?.style.setProperty('display','flex');
+  document.getElementById('installPromptCard')?.style.setProperty('display','none');
+});
+
+function triggerInstall() {
+  if (installPrompt) {
+    installPrompt.prompt();
+    installPrompt.userChoice.then(r => {
+      if (r.outcome === 'accepted') installPrompt = null;
+    });
+  }
+}
+
+// ── Service worker ────────────────────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+  });
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+loadChecklist();
+</script>
+</body>
+</html>
